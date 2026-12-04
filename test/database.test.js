@@ -96,6 +96,14 @@ test('PostgreSQL migration chain creates and seeds the relational booking schema
   assert.equal((await database.query('SELECT COUNT(*)::integer AS count FROM schema_migrations')).rows[0].count, 3);
 });
 
+test('PostgreSQL migrations use the bundled directory when no path is supplied', async (t) => {
+  const database = await createTestDatabase();
+  t.after(() => database.close());
+
+  await initializeDatabase(database);
+  assert.equal((await database.query('SELECT COUNT(*)::integer AS count FROM schema_migrations')).rows[0].count, 3);
+});
+
 test('AC-4 PostgreSQL rejects overlapping active bookings for a workstation', async (t) => {
   const database = await createTestDatabase();
   t.after(() => database.close());
