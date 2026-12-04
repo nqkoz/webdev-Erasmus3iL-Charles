@@ -129,3 +129,28 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Independent check: requested `GET https://webdev-erasmus3il-charles.onrender.com/health`; received HTTP 200 with `{"status":"ok","db":"ok"}`. This does not independently verify the browser, reservation persistence, rollback, CI or screenshots.
 - Changes: filled the nine `READINESS.md` sections with the student's report and clearly distinguished it from agent observations; updated `docs/UI.md` and `course.json`; updated this log, `USAGE.md`, `AGENTS.md` and the Exercise 4 status in `SPEC.md`.
 - Remaining: screenshots and exact waterfall/rollback figures are not attached/recorded. Some checklist measurements and the dark-mode decision remain open. The screen-rendering table in `SPEC.md` must be written by the student as required by the course. Gemini token usage was not recorded, so the report does not invent a per-request cost.
+
+## 2026-12-04 · Exercise 5 requirements and peer assignment
+
+- Goal: begin Exercise 5 while following its rules of engagement.
+- Student context: the student reports being alone and having no assigned peer or peer review of this project.
+- Checkpoint: read the official Exercise 5 instructions and ran `node checks/ex5.mjs`; it returned 3/6. `REVIEW.md` is absent, and no test-first review-fix commits exist yet. The structural check says `DEFENSE.md` is present, but its template still needs the student's own answers.
+- Went wrong: no permitted peer repository, frozen commit hash, actual review findings or manual observations were available, so no peer review or verdict was fabricated.
+- Changed by hand: recorded this blocker and the check result only. No `REVIEW.md`, defense answers, review findings, test or application fix was invented.
+- Remaining: ask the lecturer to assign a partner or approve an alternative procedure. After receiving authorization and the relevant review materials, conduct the required independent review passes, student-led manual triage and test-first fixes.
+
+## 2026-12-04 · Course project and defence readiness
+
+- Goal: compare the repository with the official course-project and defence guides.
+- Checks: `npm.cmd test` passed 55 tests and Exercise 1 MCP conformance passed 12/12. `npm.cmd run coverage` passed the 80% overall and 100% service-layer gates; overall line coverage was 91.97%. The live deployment self-check received HTTP 200 from `/health` and served a titled page.
+- Findings: `checks/project.mjs` reported 1/7 because its spawned `npm` command is not resolvable as `npm.cmd` on this Windows host, Exercise 4 treats an ignored, untracked local `.env` as committed, Exercise 5 remains incomplete, and `DEFENSE.md` is still an unfilled template. Exercise 4 also reports five unticked UI items and no screenshots. `git ls-files` confirmed `.env` is not tracked; `.gitignore` ignores it.
+- Changed by hand: recorded this status only. No application code or student-authored defence answers were changed.
+- Remaining: finish and evidence the UI checklist, complete the screen table and defence preparation, resolve Exercise 5 with the instructor/assigned peer, and confirm course-topic registration and examiner admission in My course.
+
+## 2026-12-04 · UI tokens, contrast and screenshot plan
+
+- Goal: address the Exercise 4 UI checklist items for type scale, layout stability, contrast, touch targets and dark-mode decision, and clarify the screen-state captures.
+- Changed: added typography, colour, spacing and size tokens; set a 44px minimum for controls and links; improved focus-ring contrast; added busy-list placeholders and a sign-in loading message; documented contrast ratios, a light-only theme decision and a route-by-route screenshot list in `docs/UI.md`.
+- Checks: `npm.cmd test` passed 55 tests and Exercise 1 MCP conformance passed 12/12. JavaScript syntax checks and `git diff --check` passed. Contrast values were calculated locally using the WCAG relative-luminance formula.
+- Not observed: the updated pages have not been deployed or visually checked in a browser. Layout stability remains unticked, and no screenshots were captured or invented.
+- Remaining: deploy the changes, manually inspect loading behaviour and all controls, capture the named states using demo data, add the image links, and verify responsive layouts at the stated widths.

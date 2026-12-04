@@ -18,6 +18,9 @@ One row per agent session. In Gemini CLI, type `/stats` before you quit and copy
 | 2026-11-17 | Copilot SDK in VS Code (Exercise 3 manual evidence and architecture note) | N/A | N/A | N/A | |
 | 2026-11-21 | Copilot SDK in VS Code (Exercise 4 PostgreSQL, health, Docker and coverage preparation) | N/A | N/A | N/A | |
 | 2026-12-04 | Copilot SDK in VS Code (Exercise 4 readiness report, UI evidence and deployment check) | N/A | N/A | N/A | |
+| 2026-12-04 | Copilot SDK in VS Code (Exercise 5 requirements and peer-assignment blocker) | N/A | N/A | N/A | |
+| 2026-12-04 | Copilot SDK in VS Code (course-project and defence readiness check) | N/A | N/A | N/A | |
+| 2026-12-04 | Copilot SDK in VS Code (UI tokens, contrast, target sizes and evidence plan) | N/A | N/A | N/A | |
 
 Exact per-session token counts and list-price costs were not available for these ChatGPT/Copilot sessions. N/A does not mean zero; no statistics were invented. Confirm acceptance of this reporting format with the instructor; use `/stats` for future Gemini CLI sessions.
 

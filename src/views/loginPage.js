@@ -20,6 +20,7 @@ function loginPage({
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign in · Lab Booking</title>
     <link rel="stylesheet" href="/app.css">
+    <script src="/login.js" defer></script>
   </head>
   <body>
     <main class="auth-card">
@@ -27,13 +28,14 @@ function loginPage({
       <h1>Sign in</h1>
       <p class="intro">Sign in to see your workstation bookings.</p>
       ${messages}
-      <form method="post" action="/login">
+      <form id="login-form" method="post" action="/login">
         <label for="email">E-mail</label>
         <input id="email" name="email" type="email" autocomplete="username" required>
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
         <button type="submit">Sign in</button>
       </form>
+      <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
       ${googleLink}
     </main>
   </body>
