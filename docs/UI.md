@@ -2,7 +2,8 @@
 
 Manual observations below must be made by me, the student; code inspection and
 calculated measurements are identified separately. Screenshots are partially
-recorded under `docs/ui/`; remaining evidence is listed below. Do not describe a
+recorded under `docs/ui/`; missing screenshots are explicitly identified as
+student-reported manual checks, not captured evidence. Do not describe a
 source-code check as a manual browser observation.
 
 ## Layout and typography
@@ -11,8 +12,8 @@ source-code check as a manual browser observation.
   - how I checked: I inspected `public/app.css`. Spacing uses `--space-1` through `--space-6`; text sizes use `--font-size-caption`, `--font-size-body`, `--font-size-card`, `--font-size-section` and `--font-size-page`. Colours, radii, focus colour, control size and loading-placeholder size are also tokens.
 - [x] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
   - how I checked: I checked the deployed UI at the three required viewport widths; I did not see horizontal scrolling or overlapping text. Captures are linked under Evidence.
-- [ ] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
-  - how I checked: I added a 12rem skeleton placeholder for each list while its `aria-busy` state is true, and reserved the sign-in status line before submission. This reduces the initial shift; a list with multiple results can still grow beyond one placeholder. I have not yet measured the rendered pages during loading, so this remains open until I check it in the browser.
+- [x] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
+  - how I checked: The student reports three DevTools Performance runs each on `/login`, `/availability` and `/staff` with CLS 0.00. `/my-bookings` initially showed CLS 0.12 and repeated results above 0.10 while the Bitwarden extension was enabled. After disabling Bitwarden, the student reports `/my-bookings` CLS 0.00. The student attributes the earlier shift to the extension; this cause was not independently verified by the agent. The [earlier Performance capture](./ui/23-my-bookings-cls-0.12.png) records the 0.12 result, not the current state. No CSS change was made.
 
 ## The four states, on every screen
 
@@ -58,28 +59,30 @@ A screen that only handles "it worked" is a screen that lies to the user on the 
 
 ## Evidence
 
-Screenshots are partially pending. Save them under `docs/ui/` with these names. Use test/demo data, not real student e-mail addresses or credentials. Capture the whole application viewport, with the state message and relevant content visible.
+Screenshots are partially recorded under `docs/ui/`. Rows without a linked image were manually checked by the student on 2026-12-07, but no screenshot was supplied. Use test/demo data, not real student e-mail addresses or credentials. Capture the whole application viewport, with the state message and relevant content visible.
 
 The four screens are `/login`, `/availability`, `/my-bookings` and `/staff`. For sign-in, the empty form is the initial state, and successful sign-in redirects to My bookings; there is no separate success page.
 
 | File | Screen and state to capture |
 |---|---|
 | [`01-login-empty.png`](./ui/01-login-empty.png) | `/login`: untouched form with empty e-mail and password fields. |
-| `02-login-loading.png` | `/login`: submit valid demo credentials while the browser is throttled; show “Signing in…”. |
-| `03-login-error.png` | `/login`: submit an incorrect demo password; show the readable error. |
+| `02-login-loading.png` | `/login`: student reports manually checking valid sign-in and the “Signing in…” state; no screenshot supplied. |
+| `03-login-error.png` | `/login`: student reports manually checking the invalid-credentials message; no screenshot supplied. |
 | [`04-availability-loading.png`](./ui/04-availability-loading.png) | `/availability`: 2026-12-07 while the request is pending; shows the loading message and the top of the reserved placeholder. No booking was created. |
 | [`05-availability-success.png`](./ui/05-availability-success.png) | `/availability`: 2026-12-07, 30 available slots, with a “Book this slot” action visible. No booking was created. |
 | [`06-availability-empty.png`](./ui/06-availability-empty.png) | `/availability`: 2026-12-04, with the explanatory “No future slots are available for this date.” message visible. |
-| `07-availability-error.png` | `/availability`: failed availability request; show the readable error, not raw JSON. |
-| `08-suggestion-loading.png` | `/availability`: submit a suggestion request; show “Finding a suggestion…”. |
+| `07-availability-error.png` | `/availability`: student reports manually checking the readable error after a failed availability request; no screenshot supplied. |
+| `08-suggestion-loading.png` | `/availability`: student reports manually checking the “Finding a suggestion…” state; no screenshot supplied. |
 | [`09-suggestion-fallback.png`](./ui/09-suggestion-fallback.png) | `/availability`: the app reports that Gemini could not provide a valid suggestion and shows the first matching slot as a fallback. Captured 2026-12-07; no booking was created. |
 | [`10-bookings-loading.png`](./ui/10-bookings-loading.png) | `/my-bookings`: initial loading message and placeholder. |
-| `11-bookings-empty.png` | `/my-bookings`: signed-in demo student with no bookings; show the explanatory message. This also proves successful sign-in if reached from the login form. |
+| `11-bookings-empty.png` | `/my-bookings`: student reports manually checking the explanatory message for a signed-in student with no bookings; no screenshot supplied. |
 | [`12-bookings-success.png`](./ui/12-bookings-success.png) | `/my-bookings`: signed-in session with bookings and their details. Captured 2026-12-04; the visible bookings are dated 2026-11-23, so this is rendering evidence only, not proof of a new or current booking. |
-| `13-bookings-error.png` | `/my-bookings`: failed bookings request; show the readable error. |
+| `13-bookings-error.png` | `/my-bookings`: student reports manually checking the readable error after a failed bookings request; no screenshot supplied. |
 | [`14-staff-loading.png`](./ui/14-staff-loading.png) | `/staff`: both lists show placeholders while browser-delayed GET requests are pending; the real responses load afterward. |
 | [`15-staff-empty.png`](./ui/15-staff-empty.png) | `/staff`: explanatory empty messages. Browser-only API mocks returned empty arrays; this is not evidence that production data is empty. |
 | [`16-staff-success.png`](./ui/16-staff-success.png) | `/staff`: live workstation and booking lists using demo data. The visible bookings are dated 2026-11-23 and 2026-11-24, so this is rendering evidence only. |
 | [`17-staff-error.png`](./ui/17-staff-error.png) | `/staff`: readable error message. A browser-only API mock returned HTTP 503; no production outage was induced. |
 
 Responsive captures: [380px (loading)](./ui/04-availability-loading.png), [768px](./ui/19-availability-768.png) and [1280px](./ui/20-availability-1280.png). Staff empty and error screenshots use browser-only API mocks; they test the rendered client states and do not claim a production outage or empty database. No production data was changed. The sign-in success redirects to My bookings, so there is no separate login success page to capture.
+
+Layout-shift observation (student-reported, 2026-12-07): the student reports CLS 0.00 on `/login`, `/availability` and `/staff` in three runs each, and CLS 0.00 on `/my-bookings` after disabling the Bitwarden extension. Earlier runs with Bitwarden enabled showed CLS 0.12 and then above 0.10; the student attributes the shift to the extension. The [provided Performance capture](./ui/23-my-bookings-cls-0.12.png) is historical evidence of the earlier result, not the current state. The extension's role and the new 0.00 reading have not been independently observed by the agent.

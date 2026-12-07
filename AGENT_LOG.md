@@ -2,16 +2,6 @@
 
 One entry per agent session, newest at the bottom. Be honest: what went wrong is the useful part.
 
-<!-- Copy this block for each session:
-
-## YYYY-MM-DD · <short title>
-- Goal:
-- Delegated:
-- Checkpoints:
-- Went wrong:
-- Changed by hand:
-
--->
 ## 2026-10-06 · MCP server implementation
 - Goal: Build and test the MCP server for Exercise 1.
 - Delegated: Asked the agent to explain the MCP protocol, help implement tools/list and tools/call, and debug the server.
@@ -162,4 +152,10 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Repository safety: the local `.env` is ignored and not tracked in the current Git tree or visible refs. Its contents were not opened or read; credentials were not changed.
 - Checks: `node checks/ex3.mjs` passed 18/18; `npm.cmd run coverage` passed 55/55 tests, with 100% service coverage and 91.98% overall lines; `git diff --check` passed. `node checks/ex4.mjs` passed 33/34; its only open item is the student-owned layout-shift measurement. The live health check returned HTTP 200.
 - Browser observation: one read-only `/availability` run recorded four timing entries and showed available slots 812 ms after navigation; one `GET /api/availability` took 71 ms. No booking was created. This is not a load test or a DevTools waterfall screenshot.
-- Remaining: the student must write the screen-rendering table, rehearse the MCP request path, decide the layout-shift item from their own observation, and add any evidence they choose to submit. Exact rollback duration and Gemini per-request cost remain unmeasured. Exercise 5 was not run or modified.
+- Remaining at the time of this entry: the student still needed to write the screen-rendering table, rehearse the MCP request path, decide the layout-shift item from their own observation, and add any evidence they chose to submit. The rollback duration and Gemini per-request cost had not yet been recorded. Exercise 5 was not run or modified.
+- Follow-up: added the student-owned layout-shift measurement steps to `docs/UI.md`; removed obsolete template comments and redundant code headings while retaining course instructions and test explanations. `npm.cmd test` passed 55/55 plus MCP 12/12; Exercise 2 passed 32/32 and Exercise 3 passed 18/18. Exercise 4 remains 33/34 because the student has not yet made the visual-stability observation.
+- Later follow-up: inserted the student's screen-rendering table into `SPEC.md`, marking missing screenshots as pending. Added the student-provided My bookings Network capture and Render dashboard screenshot to `docs/ui/`, recording the displayed timings and 11-second deploy duration as student-provided evidence. The visual-stability observation remains pending.
+- Later follow-up: the student provided a screenshot of the manually entered Exercise 1 MCP exchange. Saved it unchanged as `mcp-server/terminal-transcript-2026-12-07.png` and linked it in `mcp-server/README.md`, distinguishing it from the automated replay.
+- Later follow-up: documented the student's visual-stability measurements in `docs/UI.md` and `READINESS.md`. Login, availability and staff each had three reported CLS 0.00 runs; My bookings repeatedly exceeded 0.10 (initially 0.12), including in a private window. DevTools did not identify a culprit. No fix was made at the student's request; leave the checklist item open.
+- Later follow-up: added the student's provided `/my-bookings` Performance screenshot unchanged as `docs/ui/23-my-bookings-cls-0.12.png` and linked it from the UI and readiness notes. It confirms the route and CLS 0.12; the documented culprit analysis remains student-reported.
+- Later follow-up: the student reports that disabling Bitwarden resolved the visual shift and `/my-bookings` now measures CLS 0.00. Updated the checklist and readiness notes with this student-reported result, retaining the earlier 0.12 screenshot as historical evidence. The student also reports manually validating all screen states that lack screenshots; these are labeled as manual checks, not captured or agent-observed evidence. The student reports rotating `.env` secrets; the file was not opened, and Git tracking was checked without reading its values. Validation: 55/55 tests passed, with 100% service coverage and 91.98% overall lines; Exercise 2 32/32, Exercise 3 18/18 and Exercise 4 34/34; `git diff --check` passed.

@@ -78,6 +78,16 @@ Client → server: {"jsonrpc":"2.0","id":6,"method":"nonsense/method"}
 Server → client: {"jsonrpc":"2.0","id":6,"error":{"code":-32601,"message":"Unknown method: nonsense/method"}}
 ```
 
+### Student-entered terminal run (2026-12-07)
+
+The student launched `node mcp-server/server.js` in PowerShell and entered
+the MCP initialization, notification, tool-list, successful `find_lecture`
+call and invalid-lecture call manually. The notification correctly received
+no response. The screenshot records the actual terminal input and output; it
+is separate from the automated replay above.
+
+![Student-entered MCP terminal transcript](./terminal-transcript-2026-12-07.png)
+
 ## The description experiment
 
 With the original `find_lecture` description, the student asked Copilot “What does lecture 5 cover?” and reported a visible `find_lecture` call; the answer was “What the agent built, part 1 covers HTTP, REST vs. GraphQL, data modeling, ORMs, and application layers.” After changing only the description to `Return course lecture information` and confirming that `my-project` had restarted, the student asked the same question in a fresh chat, reported that `find_lecture` was still called, and received “Lecture 5 covers HTTP, REST vs. GraphQL, data modeling, ORMs, and application layers.” Tool choice did not change in these two observed trials; the wording of the answers differed, and per-session usage statistics were unavailable.

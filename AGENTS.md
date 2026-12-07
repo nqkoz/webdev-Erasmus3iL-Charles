@@ -3,7 +3,6 @@
 Read this file at the start of every session. Keep it short and correct; update it when the project changes.
 
 ## Project
-<!-- One or two sentences: what the app does and for whom. Link SPEC.md. -->
 This repository contains the Exercise 1 lecture/student MCP server and the Lab Booking project for university students and lab staff. See `SPEC.md` for the project's scope, acceptance criteria and planned architecture.
 ## Commands
 - Install: `npm install` (Windows PowerShell: `npm.cmd install`).
@@ -25,15 +24,14 @@ This repository contains the Exercise 1 lecture/student MCP server and the Lab B
 
 ## Current implementation status
 - Exercise 1 protocol code must remain student-authored under the course instructions: explain and review it, and have the student implement any required handler fixes.
-- The course's hand-entered terminal transcript still needs student evidence. The real-agent description comparison was performed in two student-reported VS Code UI trials with the server reload confirmed; never invent results or usage counts.
+- The student supplied a hand-entered terminal transcript screenshot dated 2026-12-07; see `mcp-server/README.md`. The real-agent description comparison was performed in two student-reported VS Code UI trials with the server reload confirmed; never invent results or usage counts.
 - Lab Booking now uses PostgreSQL through `DATABASE_URL`; existing SQLite migrations are retained as history and the app applies only `migrations/postgres/`. The local sign-in/session flow, bookings, availability, booking/cancellation, staff dashboard, Google OAuth, Gemini suggestions, and five project MCP tools are implemented and covered. Tests use in-memory PGlite; fake Google/Gemini clients mean no provider requests are made by tests. The 55-test suite, Exercise 1 MCP conformance check, and 100% service / 80% overall coverage gates pass locally.
-- Exercise 4 application code includes `/health`, safe 404/error responses, and a Node 22 Dockerfile. The student reports that Neon/Render deployment, sign-in, reservations, persistence, manual failure/rollback checks, and CI are working; the agent independently verified the public `/health` response on 2026-12-04 and measured one read-only availability flow on 2026-12-07. Selected UI screenshots are in `docs/ui/`; the main student-provided defence draft is now in `DEFENSE.md`, where the student identifies the Lab Booking MCP server as the part they understand least and need to rehearse. The screen-rendering table remains outstanding. The UI layout-shift item, waterfall screenshot and rollback duration are still open. Distinguish student-reported checks from independently observed results.
-- The local `.env` is ignored and is not tracked in the current Git tree or visible refs. Never open or read it; the student handles credential changes.
+- Exercise 4 application code includes `/health`, safe 404/error responses, and a Node 22 Dockerfile. The student reports that Neon/Render deployment, sign-in, reservations, persistence, manual failure/rollback checks, and CI are working; the agent independently verified the public `/health` response on 2026-12-04 and measured one read-only availability flow on 2026-12-07. Selected UI screenshots are in `docs/ui/`; the main student-provided defence draft is now in `DEFENSE.md`, where the student identifies the Lab Booking MCP server as the part they understand least and need to rehearse. The screen-rendering table is in `SPEC.md`; the student reports manually checking states without supplied screenshots. The student reports CLS 0.00 on `/my-bookings` after disabling Bitwarden; earlier >0.10 results and the cause are recorded as historical/student-reported. Keep independent and student-reported results distinct. The student supplied a My bookings waterfall screenshot and Render's 11-second rollback-deploy duration.
+- The local `.env` is ignored and not tracked. The student reports changing its secrets. Never open or read it.
 - Exercise 5 is explicitly deferred by the student; leave its application and review materials unchanged unless asked to resume it.
 - The project layering and model/session/coverage rules below are requirements for Lab Booking, not claims about the Exercise 1 MCP server.
 
 ## Layers
-<!-- Fill in the file or folder for each layer. -->
 Requests arrive two ways and both end in the same place:
 
 - HTTP route handler → service → data access → database
@@ -44,7 +42,6 @@ rules and knows nothing about HTTP or about MCP. Only the data layer writes SQL.
 that talks to the database directly is a second, unguarded way into your data: never add one.
 
 ## The model feature
-<!-- Provider, env var, and the call site. -->
 - The Gemini provider integration and provider name live in `src/services/geminiClient.js`; `GEMINI_API_KEY` is read there and the service calls Gemini through its injected client.
 - The key comes from an environment variable and is never committed or logged.
 - Every call has an 8-second timeout and a deterministic fallback, so the app still works when the provider is down or rate-limited.
@@ -52,7 +49,6 @@ that talks to the database directly is a second, unguarded way into your data: n
 - Tests never call the provider: they pass in a fake client.
 
 ## The MCP server
-<!-- Where it lives and how it authenticates. -->
 - Lives in `mcp-server/`, grew out of Exercise 1.
 - Every tool calls a service function; none touches the data layer or the database directly.
 - It carries a user, and enforces exactly the same authorization rules as the HTTP API.

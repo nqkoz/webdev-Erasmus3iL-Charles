@@ -48,14 +48,17 @@ for every screen.
   Malformed JSON is rejected with HTTP 400, an unauthenticated API request is
   rejected with HTTP 401, and an unknown path returns HTTP 404. The app does
   not return stack traces to the user.
-- **Deployment observation:** I checked a rollback on Render and confirmed the
-  prior working version returned. I did not record its elapsed time in this
-  report.
+- **Deployment observation (student-provided):** the Render dashboard showed
+  a successful rollback-triggered deployment to commit `339499d`, with a
+  displayed deployment duration of 11 seconds. The screenshot is
+  [`22-render-rollback-11s.png`](docs/ui/22-render-rollback-11s.png).
 - **How I checked:** I performed the failure and rollback checks myself in the
   Codespace/Render and observed the responses and site behavior. The automated
   `test/server.test.js` tests also exercise `/health`, malformed JSON, unknown
   paths and generic errors. The agent independently verified the healthy
   `/health` response, but did not observe my manual failure or rollback checks.
+  The 11-second duration is the Render dashboard's displayed deploy duration,
+  not an independently timed end-to-end recovery measurement.
 
 ## 4. Four states of one screen
 
@@ -68,6 +71,11 @@ for every screen.
 
 ## 5. Request waterfall
 
+- **Observation (student-provided, 2026-12-07):** the Network-panel screenshot
+  for My bookings shows four requests, with `Finish: 251 ms`,
+  `DOMContentLoaded: 181 ms` and `Load: 182 ms`. The document took 57 ms,
+  `/app.css` 70 ms, `/my-bookings.js` 69 ms and the API fetch 65 ms. The
+  screenshot is [`21-my-bookings-waterfall.png`](docs/ui/21-my-bookings-waterfall.png).
 - **Observation (agent, single run on 2026-12-07):** the availability flow
   produced four browser timing entries: the document, `/app.css`,
   `/availability.js` and `GET /api/availability`. Navigation timing was
@@ -76,8 +84,10 @@ for every screen.
   observation, not a performance guarantee or load test.
 - **How I checked:** the agent used the integrated browser on the deployed
   site, opened `/availability`, requested the selected date and read the
-  Navigation/Resource Timing entries. No booking was created. A DevTools
-  waterfall screenshot is still not attached.
+  Navigation/Resource Timing entries. No booking was created. The student
+  supplied the separate My bookings Network-panel screenshot; its address bar
+  is not visible, so the exact host cannot be independently confirmed from
+  that image.
 
 ## 6. Security basics checked
 
@@ -92,28 +102,28 @@ for every screen.
 
 ## 7. Known gaps, ranked by risk
 
-1. **Credential rotation remains the student's responsibility.** `.env` is
-   ignored and is not tracked in the current Git tree or visible refs. The
-   values were not inspected; rotate credentials if they were exposed through
-   another channel.
-   **How I checked:** I checked Git tracking and path history without opening
-   or reading `.env`.
-2. **Student-authored defence evidence is incomplete (submission risk).**
+1. **Student-authored defence evidence is incomplete (submission risk).**
    The main draft in `DEFENSE.md` is now written from my supplied answers, but
    its final answer identifies the Lab Booking MCP server as the part I
-   understand least and still need to rehearse. I must complete the
-   screen-rendering table in `SPEC.md`. The UI layout-shift item is still
-   unchecked, and the DevTools waterfall screenshot and Render rollback
-   duration are not recorded. The selected screenshots do not document all
-   four states on every route; Exercise 5 is deferred for now.
+   understand least and still need to rehearse. The student reports manually
+   checking the states that lack screenshots in the screen-rendering table in
+   `SPEC.md`; those checks are not independently observed and the visual
+   evidence set remains selective. The student also reports that CLS is now
+   0.00 on `/my-bookings` after disabling Bitwarden. The earlier
+   [Performance capture](docs/ui/23-my-bookings-cls-0.12.png) records the
+   previous 0.12 result; the reported extension cause and new measurement were
+   not independently verified. The UI checklist and observations are in
+   `docs/UI.md`. The student supplied a waterfall screenshot and an 11-second
+   Render deploy duration; both are recorded above, but neither result was
+   independently measured by the agent. Exercise 5 is deferred for now.
    **How I checked:** I reviewed `SPEC.md`, `DEFENSE.md`, `docs/UI.md` and
    this report; the HTML comments are examples, not submitted answers.
-3. **No production load or concurrency test is documented (availability and
+2. **No production load or concurrency test is documented (availability and
    booking-conflict risk).** Automated tests cover overlapping bookings, but
    that is not a load test of the deployed Render/Neon setup.
    **How I checked:** I reviewed the test suite and the manual results recorded
    for this deployment; neither provides production load-test results.
-4. **The exact cost of a Gemini suggestion is not measured (cost uncertainty).**
+3. **The exact cost of a Gemini suggestion is not measured (cost uncertainty).**
    The service does not record token usage per request, so this report does not
    claim an exact dollar amount.
    **How I checked:** I reviewed the Gemini request code and the available
@@ -138,7 +148,9 @@ for every screen.
   behavior manually; the normal availability and booking flow remained usable.
 - **How I checked:** I tried the feature on the deployed site. Automated
   provider tests use fake clients, so they do not make real Gemini requests.
-  I will add the requested screenshots showing the thinking and failure states.
+  The student reports manually checking the in-progress and failure/fallback
+  states. The in-progress screenshot was not supplied; the fallback screenshot
+  is linked above.
 
 ## 9. MCP
 

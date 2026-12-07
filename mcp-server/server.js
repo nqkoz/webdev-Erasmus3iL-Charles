@@ -3,7 +3,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 
-// Lecture des fichiers locaux au démarrage
 const lectures = JSON.parse(
   fs.readFileSync(path.join(__dirname, 'lectures.json'), 'utf8')
 );
@@ -13,7 +12,6 @@ const student = JSON.parse(
 );
 
 
-// Fonction permettant de créer facilement le résultat d'un tool
 function textResult(id, text, isError) {
   return {
     jsonrpc: '2.0',
@@ -31,7 +29,6 @@ function textResult(id, text, isError) {
 }
 
 
-// Liste des tools disponibles
 const tools = [
   {
     name: 'find_lecture',
@@ -61,16 +58,13 @@ const tools = [
 ];
 
 
-// Envoie une réponse JSON-RPC
 function send(reply) {
   process.stdout.write(JSON.stringify(reply) + '\n');
 }
 
 
-// Traite les messages reçus
 function handle(msg) {
 
-  // 1. Initialisation MCP
   if (msg.method === 'initialize') {
     return {
       jsonrpc: '2.0',
@@ -89,13 +83,11 @@ function handle(msg) {
   }
 
 
-  // 2. Notification d'initialisation
   if (msg.method === 'notifications/initialized') {
     return null;
   }
 
 
-  // 3. Liste des tools
   if (msg.method === 'tools/list') {
     return {
       jsonrpc: '2.0',
@@ -107,21 +99,18 @@ function handle(msg) {
   }
 
 
-  // 4. Appel d'un tool
   if (msg.method === 'tools/call') {
 
     const name = msg.params.name;
     const args = msg.params.arguments || {};
 
 
-    // Tool : find_lecture
     if (name === 'find_lecture') {
 
       const lecture = lectures.find(
         (l) => l.number === args.number
       );
 
-      // La lecture n'existe pas
       if (!lecture) {
         return textResult(
           msg.id,
@@ -131,7 +120,6 @@ function handle(msg) {
         );
       }
 
-      // Lecture trouvée
       return textResult(
         msg.id,
         'Lecture ' +
@@ -145,7 +133,6 @@ function handle(msg) {
     }
 
 
-    // Tool personnel : get_student_info
     if (name === 'get_student_info') {
 
       const text =
@@ -165,7 +152,6 @@ function handle(msg) {
     }
 
 
-    // Tool inconnu
     return {
       jsonrpc: '2.0',
       id: msg.id,
@@ -177,7 +163,6 @@ function handle(msg) {
   }
 
 
-  // Méthode inconnue
   if (msg.id !== undefined) {
     return {
       jsonrpc: '2.0',
@@ -194,7 +179,6 @@ function handle(msg) {
 }
 
 
-// Lecture de stdin
 const lines = readline.createInterface({
   input: process.stdin
 });
