@@ -99,8 +99,9 @@ for every screen.
    **How I checked:** I checked Git tracking and path history without opening
    or reading `.env`.
 2. **Student-authored defence evidence is incomplete (submission risk).**
-   The screen-rendering table in `SPEC.md` and personal answers in
-   `DEFENSE.md` remain for me to write. The UI layout-shift item is still
+   The main draft in `DEFENSE.md` is now written from my supplied answers, but
+   I still need to answer its final personal question and complete the
+   screen-rendering table in `SPEC.md`. The UI layout-shift item is still
    unchecked, and the DevTools waterfall screenshot and Render rollback
    duration are not recorded. The selected screenshots do not document all
    four states on every route; Exercise 5 is deferred for now.

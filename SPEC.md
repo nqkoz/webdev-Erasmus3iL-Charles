@@ -49,13 +49,13 @@ Node.js 22 and Express provide JSON REST endpoints; plain HTML, CSS and JavaScri
 ## Architecture
 
 ### 1. Page rendering
-When a signed-in user opens `/availability`, the route in `src/routes/bookingRoutes.js` checks the session and returns the HTML created by `src/views/availabilityPage.js`. The page contains the date form, status message and available-slot list, and loads `public/availability.js`.
+When a signed-in user opens `/availability`, the route in `src/routes/bookingRoutes.js` uses `requireUser` to check the session and returns the HTML created by `src/views/availabilityPage.js`. The page contains the date form, status message and available-slot list, and loads `public/availability.js`.
 
 ### 2. Browser request and display
 When the user submits a date, `loadAvailability(date)` in `public/availability.js` clears the previous results, displays a loading message and sends `GET /api/availability?date=...` with the same-origin session. It displays each returned slot, a message when there are no slots, or an error when the request fails. The page state is represented in the DOM, including the status text and the list's `aria-busy` attribute.
 
 ### 3. API and service
-The `GET /api/availability` route in `src/routes/bookingRoutes.js` checks the session and calls `bookingService.listAvailableSlots` in `src/services/bookingService.js`. The route returns the result as JSON. If the service raises a `BookingError`, the route sends its status code and message in the HTTP response.
+The `GET /api/availability` route in `src/routes/bookingRoutes.js` uses `requireUser` to check the session, then passes the user ID and selected date to `bookingService.listAvailableSlots` in `src/services/bookingService.js`. The route returns the result as JSON. If the service raises a `BookingError`, the route sends its status code and message in the HTTP response.
 
 ### 4. Business rules and database
 `listAvailableSlots` checks that the user is a student or staff member, validates that the date is today through 30 days ahead and a weekday, and considers one-hour slots from 08:00 to 18:00 in Europe/Sofia. It excludes slots that have already started and slots overlapping an active booking. It asks `src/data/bookingRepository.js` for workstations and conflicting bookings. The repository's SQL joins workstations to labs and reads active bookings overlapping the selected day. The service uses those results to produce the available slots.
@@ -66,17 +66,20 @@ For `list_free_slots`, `mcp-server/labBookingServer.js` resolves the user from t
 ### 6. Front-end layering trade-off
 `public/availability.js` handles the API request, renders the results and updates the page's status state in one file. This is less separated than having distinct browser API, view and state modules. It is kept together because this is a small page using plain JavaScript, and adding separate modules for it would add indirection without much benefit; the business rules and SQL remain in their service and repository layers.
 
+The layers have distinct responsibilities:
+
+- The frontend handles user interaction and displays results; it does not decide whether a booking is allowed.
+- The HTTP route checks the session, receives the request and returns an HTTP response.
+- The service validates input, checks permissions and applies booking rules.
+- The repository owns SQL queries and database access.
+
+Keeping those boundaries makes the application easier to test and change. For example, a booking-rule change can often stay in the service without changing the frontend or HTTP route, provided the API response contract stays the same.
+
 The other MCP tools call `listMyBookings`, `createBooking`, `cancelBooking` and `slotSuggestionService.suggestSlot` through the same application services. The Exercise 1 `mcp-server/server.js` remains separate and continues serving its course JSON files. Google sign-in uses `src/services/googleOAuthClient.js` and links verified provider identities through `src/data/oauthAccountRepository.js`; OAuth tests use fake clients and do not call Google. Suggestions use `src/services/geminiClient.js`; tests inject fake clients and do not call Gemini.
 
-<!-- Defence example to rewrite in your own words:
-Trace an availability request from loadAvailability() through the HTTP route,
-bookingService and bookingRepository. Explain that the route checks the
-session, the service owns validation and booking rules, and only the repository
-issues SQL. The MCP tool reuses the same service. Explain why the small
-plain-JavaScript page stays in one file while business rules remain layered.
-The student must write the screen-rendering table here: screen, request,
-loading/empty/error/success states, and evidence. Do not claim an unobserved
-state or measurement.
+<!-- Student-owned evidence still needed: add the screen-rendering table here.
+Suggested columns: screen, request, loading/empty/error/success states, and
+evidence. Record only states that have actually been checked.
 -->
 
 ## Acceptance criteria
