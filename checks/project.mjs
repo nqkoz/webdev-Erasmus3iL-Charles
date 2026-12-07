@@ -9,7 +9,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { check, filled, json, prose, read, report, run } from './lib.mjs';
+import { check, filled, json, prose, read, report, run, runNpm } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -23,10 +23,10 @@ for (const exercise of ['ex2', 'ex3', 'ex4', 'ex5']) {
 // The real coverage run, not the structural question of whether a gate exists.
 const pkg = json('package.json');
 if (pkg?.scripts?.coverage) {
-  const { code, out } = run('npm', ['run', 'coverage'], { timeout: 600_000 });
+  const { code, out } = runNpm(['run', 'coverage'], { timeout: 600_000 });
   check('coverage meets the gate', code === 0, code === 0 ? '' : out.split('\n').filter(Boolean).slice(-4).join(' | '));
   if (pkg.scripts['coverage:services']) {
-    const services = run('npm', ['run', 'coverage:services'], { timeout: 600_000 });
+    const services = runNpm(['run', 'coverage:services'], { timeout: 600_000 });
     check('the service layer meets its gate', services.code === 0,
       services.code === 0 ? '' : services.out.split('\n').filter(Boolean).slice(-4).join(' | '));
   }

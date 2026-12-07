@@ -154,3 +154,12 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Checks: `npm.cmd test` passed 55 tests and Exercise 1 MCP conformance passed 12/12. JavaScript syntax checks and `git diff --check` passed. Contrast values were calculated locally using the WCAG relative-luminance formula.
 - Not observed: the updated pages have not been deployed or visually checked in a browser. Layout stability remains unticked, and no screenshots were captured or invented.
 - Remaining: deploy the changes, manually inspect loading behaviour and all controls, capture the named states using demo data, add the image links, and verify responsive layouts at the stated widths.
+
+## 2026-12-07 · Defence readiness and repository checks
+
+- Goal: prepare defence examples and evidence without writing the student's personal answers or resuming Exercise 5.
+- Changed: added HTML-comment examples in `SPEC.md` and `READINESS.md`; updated the readiness report with a single read-only browser timing observation; linked selected existing screenshots in `docs/UI.md`; added subtle card/button styling with reduced-motion support; fixed the `.env` check to inspect Git tracking and made npm-based self-checks work on Windows.
+- Repository safety: the local `.env` is ignored and not tracked in the current Git tree or visible refs. Its contents were not opened or read; credentials were not changed.
+- Checks: `node checks/ex3.mjs` passed 18/18; `npm.cmd run coverage` passed 55/55 tests, with 100% service coverage and 91.98% overall lines; `git diff --check` passed. `node checks/ex4.mjs` passed 33/34; its only open item is the student-owned layout-shift measurement. The live health check returned HTTP 200.
+- Browser observation: one read-only `/availability` run recorded four timing entries and showed available slots 812 ms after navigation; one `GET /api/availability` took 71 ms. No booking was created. This is not a load test or a DevTools waterfall screenshot.
+- Remaining: the student must write the screen-rendering table and personal defence answers, decide the layout-shift item from their own observation, and add any evidence they choose to submit. Exact rollback duration and Gemini per-request cost remain unmeasured. Exercise 5 was not run or modified.

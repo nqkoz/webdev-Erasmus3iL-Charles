@@ -1,8 +1,9 @@
 # Lab Booking · Production readiness
 
 This report distinguishes my manual observations from automated checks and from
-anything the agent independently verified. I will add the requested screenshots
-after completing this draft.
+anything the agent independently verified. Selected screenshots are linked in
+`docs/UI.md`; the set is intentionally selective and is not a full state matrix
+for every screen.
 
 ## 1. Live URL and how to verify it
 
@@ -14,7 +15,9 @@ after completing this draft.
   reservation, redeploy the service and confirm the reservation remained.
   Separately, the agent requested `GET /health` on 2026-12-04 and received
   HTTP 200 with `{"status":"ok","db":"ok"}`. The agent did not perform the
-  browser or persistence checks.
+  student's sign-in, reservation-creation or persistence checks. It separately
+  observed the staff dashboard render three workstations and three reservations;
+  this did not test persistence or modify production data.
 
 ## 2. Environment variables
 
@@ -60,17 +63,21 @@ after completing this draft.
 - **Observation:** I checked the loading, available-results, no-available-slots
   and error states. The page communicates the result and remains usable.
 - **How I checked:** I exercised these states myself on the deployed
-  application. I will add screenshots of the states under `docs/ui/`.
+  application. Selected screenshots are under `docs/ui/`; the staff empty and
+  error states were created with browser-only API mocks, not production data.
 
 ## 5. Request waterfall
 
-- **Observation:** I inspected the browser Network panel and confirmed the
-  availability data is requested after the page loads. I did not record the
-  exact request count or the total “Finish” time in the information available
-  for this report.
-- **How I checked:** I used the browser developer tools on the deployed site.
-  I will add the measured request count, total time and a waterfall screenshot
-  when I add the remaining evidence.
+- **Observation (agent, single run on 2026-12-07):** the availability flow
+  produced four browser timing entries: the document, `/app.css`,
+  `/availability.js` and `GET /api/availability`. Navigation timing was
+  540 ms, the API fetch took 71 ms, the last response ended at 701 ms, and
+  available slots appeared 812 ms after navigation began. This is one
+  observation, not a performance guarantee or load test.
+- **How I checked:** the agent used the integrated browser on the deployed
+  site, opened `/availability`, requested the selected date and read the
+  Navigation/Resource Timing entries. No booking was created. A DevTools
+  waterfall screenshot is still not attached.
 
 ## 6. Security basics checked
 
@@ -85,26 +92,25 @@ after completing this draft.
 
 ## 7. Known gaps, ranked by risk
 
-1. **Evidence is not fully attached yet (submission risk).** The UI screenshots
-   and waterfall capture are still to be added. The exact request count, total
-   waterfall time, and Render rollback duration are not recorded here. The
-   contrast-tool measurement, touch-target measurement, typography-token
-   decision, no-layout-shift evidence and dark-mode decision are also not
-   complete in `docs/UI.md`. The screen-rendering table in `SPEC.md` is still
-   for me to write, as required by the exercise.
-   **How I checked:** I reviewed this report, `docs/UI.md` and `SPEC.md`; the
-   evidence and student-authored table are still pending.
-2. **No production load or concurrency test is documented (availability and
+1. **Credential rotation remains the student's responsibility.** `.env` is
+   ignored and is not tracked in the current Git tree or visible refs. The
+   values were not inspected; rotate credentials if they were exposed through
+   another channel.
+   **How I checked:** I checked Git tracking and path history without opening
+   or reading `.env`.
+2. **Student-authored defence evidence is incomplete (submission risk).**
+   The screen-rendering table in `SPEC.md` and personal answers in
+   `DEFENSE.md` remain for me to write. The UI layout-shift item is still
+   unchecked, and the DevTools waterfall screenshot and Render rollback
+   duration are not recorded. The selected screenshots do not document all
+   four states on every route; Exercise 5 is deferred for now.
+   **How I checked:** I reviewed `SPEC.md`, `DEFENSE.md`, `docs/UI.md` and
+   this report; the HTML comments are examples, not submitted answers.
+3. **No production load or concurrency test is documented (availability and
    booking-conflict risk).** Automated tests cover overlapping bookings, but
    that is not a load test of the deployed Render/Neon setup.
    **How I checked:** I reviewed the test suite and the manual results recorded
    for this deployment; neither provides production load-test results.
-3. **The project MCP server is a separate process, not part of the Render web
-   service (integration/deployment risk).** Its shared-service behavior and
-   authorization are tested, but I have not recorded a separately hosted,
-   remotely reachable production MCP endpoint.
-   **How I checked:** I reviewed `mcp-server/labBookingServer.js` and the Render
-   web-service configuration; the MCP server uses its own process and token.
 4. **The exact cost of a Gemini suggestion is not measured (cost uncertainty).**
    The service does not record token usage per request, so this report does not
    claim an exact dollar amount.
@@ -148,3 +154,13 @@ after completing this draft.
   tests cover tool registration, matching service results, staff permissions
   and missing/expired sessions. My reported Render checks concerned the web
   application.
+
+<!-- Defence example to adapt, not a claim to recite:
+The suggestion is advisory: slotSuggestionService sends the selected activity,
+date and current free-slot details through geminiClient, then validates the
+answer against current availability. The provider has an eight-second timeout;
+a deterministic fallback is used and no booking is created automatically.
+State what data leaves the app, how tests fake the provider, and how you will
+calculate cost from real token usage and the provider price list on a stated
+date. Rewrite this in your own words; do not invent a measured cost.
+-->

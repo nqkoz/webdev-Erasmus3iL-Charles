@@ -1,16 +1,16 @@
 # UI checklist
 
 Manual observations below must be made by me, the student; code inspection and
-calculated measurements are identified separately. Screenshots are still to be
-added under `docs/ui/`. Do not describe a source-code check as a manual browser
-observation.
+calculated measurements are identified separately. Screenshots are partially
+recorded under `docs/ui/`; remaining evidence is listed below. Do not describe a
+source-code check as a manual browser observation.
 
 ## Layout and typography
 
 - [x] **One spacing scale and one type scale.** Sizes come from a small set of design tokens, not from numbers typed where they were needed.
   - how I checked: I inspected `public/app.css`. Spacing uses `--space-1` through `--space-6`; text sizes use `--font-size-caption`, `--font-size-body`, `--font-size-card`, `--font-size-section` and `--font-size-page`. Colours, radii, focus colour, control size and loading-placeholder size are also tokens.
 - [x] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
-  - how I checked: I checked the deployed UI at the three required viewport widths; I did not see horizontal scrolling or overlapping text. Screenshots to add.
+  - how I checked: I checked the deployed UI at the three required viewport widths; I did not see horizontal scrolling or overlapping text. Captures are linked under Evidence.
 - [ ] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
   - how I checked: I added a 12rem skeleton placeholder for each list while its `aria-busy` state is true, and reserved the sign-in status line before submission. This reduces the initial shift; a list with multiple results can still grow beyond one placeholder. I have not yet measured the rendered pages during loading, so this remains open until I check it in the browser.
 
@@ -19,13 +19,13 @@ observation.
 A screen that only handles "it worked" is a screen that lies to the user on the day it matters.
 
 - [x] **Loading.** Something tells the user the app is working, within about 100 ms.
-  - how I checked: I checked the availability and suggestion flows on the deployed application and saw their loading messages. Screenshots to add.
+  - how I checked: I checked the availability and suggestion flows on the deployed application and saw their loading messages. Selected captures: [availability](./ui/04-availability-loading.png) and [staff](./ui/14-staff-loading.png).
 - [x] **Empty.** The screen says what this list is for and what to do next, instead of showing nothing.
-  - how I checked: I checked the empty availability and bookings results on the deployed application; the page displayed an explanatory message.
+  - how I checked: I checked the empty availability and bookings results on the deployed application; the page displayed an explanatory message. Selected captures: [availability](./ui/06-availability-empty.png) and [staff mock](./ui/15-staff-empty.png).
 - [x] **Error.** A sentence a person can read. Never a raw JSON body, never a stack trace, never just "Error".
-  - how I checked: I checked the user-facing error state on the deployed application; it displayed a readable message. The automated server tests also verify generic errors do not expose stack traces.
+  - how I checked: I checked the user-facing error state on the deployed application; it displayed a readable message. The [staff error capture](./ui/17-staff-error.png) uses a browser-only HTTP 503 mock. Automated server tests also verify generic errors do not expose stack traces.
 - [x] **Success.** The user can see that what they did took effect, without reloading the page to find out.
-  - how I checked: I created a reservation on the deployed application and saw the confirmation and the reservation in My bookings.
+  - how I checked: I created a reservation on the deployed application and saw the confirmation and the reservation in My bookings. Selected rendering captures: [availability](./ui/05-availability-success.png), [my bookings](./ui/12-bookings-success.png) and [staff](./ui/16-staff-success.png).
 
 ## Keyboard and accessibility
 
@@ -58,28 +58,28 @@ A screen that only handles "it worked" is a screen that lies to the user on the 
 
 ## Evidence
 
-Screenshots are still pending. Save them under `docs/ui/` with these names. Use test/demo data, not real student e-mail addresses or credentials. Capture the whole application viewport, with the state message and relevant content visible.
+Screenshots are partially pending. Save them under `docs/ui/` with these names. Use test/demo data, not real student e-mail addresses or credentials. Capture the whole application viewport, with the state message and relevant content visible.
 
 The four screens are `/login`, `/availability`, `/my-bookings` and `/staff`. For sign-in, the empty form is the initial state, and successful sign-in redirects to My bookings; there is no separate success page.
 
 | File | Screen and state to capture |
 |---|---|
-| `01-login-empty.png` | `/login`: untouched form with empty e-mail and password fields. |
+| [`01-login-empty.png`](./ui/01-login-empty.png) | `/login`: untouched form with empty e-mail and password fields. |
 | `02-login-loading.png` | `/login`: submit valid demo credentials while the browser is throttled; show “Signing in…”. |
 | `03-login-error.png` | `/login`: submit an incorrect demo password; show the readable error. |
-| `04-availability-loading.png` | `/availability`: submit a weekday date while the request is pending; show the loading message and reserved placeholder. |
-| `05-availability-success.png` | `/availability`: available slots displayed, with a “Book this slot” action visible. |
-| `06-availability-empty.png` | `/availability`: a valid date with no future free slots; show the explanatory empty message. |
+| [`04-availability-loading.png`](./ui/04-availability-loading.png) | `/availability`: 2026-12-07 while the request is pending; shows the loading message and the top of the reserved placeholder. No booking was created. |
+| [`05-availability-success.png`](./ui/05-availability-success.png) | `/availability`: 2026-12-07, 30 available slots, with a “Book this slot” action visible. No booking was created. |
+| [`06-availability-empty.png`](./ui/06-availability-empty.png) | `/availability`: 2026-12-04, with the explanatory “No future slots are available for this date.” message visible. |
 | `07-availability-error.png` | `/availability`: failed availability request; show the readable error, not raw JSON. |
 | `08-suggestion-loading.png` | `/availability`: submit a suggestion request; show “Finding a suggestion…”. |
-| `09-suggestion-fallback.png` | `/availability`: show the fallback explanation and usable available slots after Gemini is unavailable. |
-| `10-bookings-loading.png` | `/my-bookings`: initial loading message and placeholder. |
+| [`09-suggestion-fallback.png`](./ui/09-suggestion-fallback.png) | `/availability`: the app reports that Gemini could not provide a valid suggestion and shows the first matching slot as a fallback. Captured 2026-12-07; no booking was created. |
+| [`10-bookings-loading.png`](./ui/10-bookings-loading.png) | `/my-bookings`: initial loading message and placeholder. |
 | `11-bookings-empty.png` | `/my-bookings`: signed-in demo student with no bookings; show the explanatory message. This also proves successful sign-in if reached from the login form. |
-| `12-bookings-success.png` | `/my-bookings`: signed-in demo student with a booking and its details. |
+| [`12-bookings-success.png`](./ui/12-bookings-success.png) | `/my-bookings`: signed-in session with bookings and their details. Captured 2026-12-04; the visible bookings are dated 2026-11-23, so this is rendering evidence only, not proof of a new or current booking. |
 | `13-bookings-error.png` | `/my-bookings`: failed bookings request; show the readable error. |
-| `14-staff-loading.png` | `/staff`: dashboard loading, with both lists visibly pending. |
-| `15-staff-empty.png` | `/staff`: empty workstation and booking lists with their explanatory messages. |
-| `16-staff-success.png` | `/staff`: populated workstation and booking lists, using demo data. |
-| `17-staff-error.png` | `/staff`: failed dashboard request; show the readable error. |
+| [`14-staff-loading.png`](./ui/14-staff-loading.png) | `/staff`: both lists show placeholders while browser-delayed GET requests are pending; the real responses load afterward. |
+| [`15-staff-empty.png`](./ui/15-staff-empty.png) | `/staff`: explanatory empty messages. Browser-only API mocks returned empty arrays; this is not evidence that production data is empty. |
+| [`16-staff-success.png`](./ui/16-staff-success.png) | `/staff`: live workstation and booking lists using demo data. The visible bookings are dated 2026-11-23 and 2026-11-24, so this is rendering evidence only. |
+| [`17-staff-error.png`](./ui/17-staff-error.png) | `/staff`: readable error message. A browser-only API mock returned HTTP 503; no production outage was induced. |
 
-Also capture the availability screen at **380px, 768px and 1280px** wide to evidence responsive layout. Do not fake a provider outage or database failure on the public production service; use an approved local/test setup for failure screenshots. The sign-in success redirects to My bookings, so there is no separate login success page to capture.
+Responsive captures: [380px (loading)](./ui/04-availability-loading.png), [768px](./ui/19-availability-768.png) and [1280px](./ui/20-availability-1280.png). Staff empty and error screenshots use browser-only API mocks; they test the rendered client states and do not claim a production outage or empty database. No production data was changed. The sign-in success redirects to My bookings, so there is no separate login success page to capture.

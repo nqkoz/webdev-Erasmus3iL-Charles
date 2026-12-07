@@ -2,7 +2,7 @@
 //   node checks/ex3.mjs
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  acceptanceIds, answered, check, filled, findFile, findFiles, git, grep, json, prose, read, report, run, section, testFiles,
+  acceptanceIds, answered, check, filled, findFile, findFiles, git, grep, json, prose, read, report, run, runNpm, section, testFiles,
 } from './lib.mjs';
 
 const migration = findFile('.', (name, full) => /\.(sql|js|ts|py)$/.test(name) && /migrat/i.test(full));
@@ -15,7 +15,7 @@ check('automated tests exist', tests.length > 0, 'at least one test for the rule
 const pkg = json('package.json');
 const python = existsSync('pytest.ini') || existsSync('pyproject.toml') || existsSync('requirements.txt');
 if (pkg?.scripts?.test) {
-  const { code, out } = run('npm', ['test']);
+  const { code, out } = runNpm(['test']);
   check('the test suite passes', code === 0, code === 0 ? '' : out.split('\n').filter(Boolean).slice(-3).join(' | '));
 } else if (python) {
   const { code, out } = run('python3', ['-m', 'pytest', '-q']);

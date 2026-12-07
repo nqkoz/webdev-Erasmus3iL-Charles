@@ -1,12 +1,13 @@
 // Exercise 4 self-check: is the project deployable and is the report honest?
 //   node checks/ex4.mjs                      structure only
 //   node checks/ex4.mjs https://your-app.url  also checks the live site
-import { answered, check, filled, json, manifestValue, read, report, section } from './lib.mjs';
+import { answered, check, filled, git, json, manifestValue, read, report, section } from './lib.mjs';
 
 check('a Dockerfile exists', read('Dockerfile') !== null, 'the image builds and runs your app');
 const env = read('.env.example');
 check('.env.example lists your variables', filled(env).length >= 2, 'every variable your app needs, with placeholder values');
-check('no .env is committed', read('.env') === null, 'real values never enter the repository');
+const trackedEnv = git(['ls-files', '--', '.env']);
+check('no .env is tracked in Git', trackedEnv === '', 'keep real values local and ignored by Git');
 
 const ci = read('.github/workflows/ci.yml');
 check('CI runs on every push', ci !== null && /on:\s*[\s\S]{0,40}push/.test(ci), 'the template ships a workflow that runs your tests');
@@ -42,7 +43,7 @@ if (ui) {
   // The template ships "how I checked:" as an empty label on every item, so only a line
   // with something after the colon counts as evidence.
   const evidenced = (ui.match(/how i checked:\s*\S.*|как проверих:\s*\S.*/gi) ?? []).length;
-  const screenshots = /!\[|https?:\/\/\S+\.(png|jpg|jpeg|webp)/i.test(ui);
+  const screenshots = /!\[[^\]]*\]\([^)]+\.(png|jpe?g|webp)(?:[?#][^)]*)?\)|\]\([^)]+\.(png|jpe?g|webp)(?:[?#][^)]*)?\)|https?:\/\/\S+\.(png|jpe?g|webp)/i.test(ui);
   check('the UI claims carry evidence', evidenced >= 5 && screenshots,
     `${evidenced} item(s) say how you checked them, screenshots: ${screenshots ? 'yes' : 'no'}`);
 }

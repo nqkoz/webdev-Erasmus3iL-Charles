@@ -12,6 +12,7 @@
   --color-error-surface: #fff3f1;
   --color-focus: #7a3e00;
   --color-shadow: rgb(23 36 58 / 10%);
+  --shadow-card: 0 0.5rem 1.5rem var(--color-shadow);
   --font-size-caption: 0.8125rem;
   --font-size-body: 1rem;
   --font-size-card: 1.125rem;
@@ -124,10 +125,12 @@ button {
   color: var(--color-on-primary);
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
 }
 
 button:hover {
   background: var(--color-primary-hover);
+  transform: translateY(-1px);
 }
 
 .google-signin-button {
@@ -273,6 +276,7 @@ button:hover {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .booking-card h3 {
@@ -319,5 +323,15 @@ button:hover {
   .date-form button,
   .suggestion-form button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:hover {
+    transform: none;
   }
 }

@@ -68,6 +68,17 @@ For `list_free_slots`, `mcp-server/labBookingServer.js` resolves the user from t
 
 The other MCP tools call `listMyBookings`, `createBooking`, `cancelBooking` and `slotSuggestionService.suggestSlot` through the same application services. The Exercise 1 `mcp-server/server.js` remains separate and continues serving its course JSON files. Google sign-in uses `src/services/googleOAuthClient.js` and links verified provider identities through `src/data/oauthAccountRepository.js`; OAuth tests use fake clients and do not call Google. Suggestions use `src/services/geminiClient.js`; tests inject fake clients and do not call Gemini.
 
+<!-- Defence example to rewrite in your own words:
+Trace an availability request from loadAvailability() through the HTTP route,
+bookingService and bookingRepository. Explain that the route checks the
+session, the service owns validation and booking rules, and only the repository
+issues SQL. The MCP tool reuses the same service. Explain why the small
+plain-JavaScript page stays in one file while business rules remain layered.
+The student must write the screen-rendering table here: screen, request,
+loading/empty/error/success states, and evidence. Do not claim an unobserved
+state or measurement.
+-->
+
 ## Acceptance criteria
 - [AC-1] A student who signs in with a local e-mail and password sees their account's bookings; the database stores only a salted password hash.
 - [AC-2] A student who asks for workstation availability on a valid date sees each free lab, workstation and one-hour slot; a slot with an overlapping active booking is absent.

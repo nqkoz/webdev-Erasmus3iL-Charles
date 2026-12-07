@@ -139,6 +139,11 @@ export const run = (cmd, args, { timeout = 180_000, cwd = '.' } = {}) => {
   }
 };
 
+export const runNpm = (args, options) => {
+  if (process.platform !== 'win32') return run('npm', args, options);
+  return run(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `npm.cmd ${args.join(' ')}`], options);
+};
+
 /**
  * course.json: the handful of facts about this copy of the repository that nobody can
  * work out by reading the code: how to start the MCP server and where the deployment
