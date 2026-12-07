@@ -100,7 +100,8 @@ for every screen.
    or reading `.env`.
 2. **Student-authored defence evidence is incomplete (submission risk).**
    The main draft in `DEFENSE.md` is now written from my supplied answers, but
-   I still need to answer its final personal question and complete the
+   its final answer identifies the Lab Booking MCP server as the part I
+   understand least and still need to rehearse. I must complete the
    screen-rendering table in `SPEC.md`. The UI layout-shift item is still
    unchecked, and the DevTools waterfall screenshot and Render rollback
    duration are not recorded. The selected screenshots do not document all

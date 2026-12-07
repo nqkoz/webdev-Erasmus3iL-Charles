@@ -122,7 +122,12 @@ and deployment observations are in `READINESS.md`.
 
 ## The thing in this repository I did not write and cannot explain
 
-I still need to answer this honestly before the defence: name a specific part
-of the repository I did not author and cannot yet explain, say what I do
-understand about it, and identify what I will review. I should not claim this
-about a component unless it is true.
+The Lab Booking MCP server and its five tools are the part of this repository
+I understand least. They were added by the agent even though MCP tools were
+not part of my original request, so I did not design them myself. My current
+understanding is that the server resolves its configured session token to an
+active user and routes each JSON-RPC `tools/call` to an existing application
+service. It does not issue SQL or implement separate booking rules. Before
+the defence, I need to trace `list_free_slots` from session validation through
+the service and repository to the MCP response, and explain how errors are
+returned.
